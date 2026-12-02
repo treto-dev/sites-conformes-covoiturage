@@ -11,7 +11,13 @@ est généré.
 
 ## Lancer le site
 
+Prérequis : Python 3.12 ou plus et [`uv`](https://docs.astral.sh/uv/).
+
 ```sh
+git clone https://github.com/treto-dev/sites-conformes-covoiturage.git
+cd sites-conformes-covoiturage
+# Le fichier .env n’est pas versionné : on le crée avec une clé secrète locale
+printf 'DEBUG=True\nSECRET_KEY=%s\n' "$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')" > .env
 uv run python manage.py migrate
 uv run python manage.py collectstatic --noinput
 uv run python manage.py create_starter_pages
